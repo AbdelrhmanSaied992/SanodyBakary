@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SNODY Bakery & Confections</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- AOS (Animate On Scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+    <!-- Font Awesome (icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="shortcut icon" href="./images/logo.jpg" type="image/x-icon">
+
+    <style>
+        body {
+            font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                sans-serif;
+            background-color: #fff8f1;
+        }
+
+        /* RTL/LTR text alignment helper */
+        [dir="rtl"] .text-flow {
+            text-align: right;
+        }
+
+        [dir="ltr"] .text-flow {
+            text-align: left;
+        }
+
+        /* Glassy header background */
+        .glass {
+            background: rgba(255, 248, 241, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Floating order button pulse */
+        .pulse {
+            box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.7);
+            animation: pulse 1.7s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 16px rgba(234, 88, 12, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(234, 88, 12, 0);
+            }
+        }
+    </style>
+</head>
+
+<body class="text-slate-800">
+
+    <!-- Floating Order Button -->
+    <a href="tel:+201278994320"
+        class="fixed z-40 bottom-6 right-6 md:bottom-8 md:right-8 pulse bg-orange-500 text-white rounded-full w-16 h-16 flex items-center justify-center shadow-2xl hover:scale-110 transition transform duration-300"
+        aria-label="اطلب الآن">
+        <i class="fa-solid fa-phone text-2xl"></i>
+    </a>
+
+    <!-- Page Wrapper -->
+    <div class="min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="glass sticky top-0 z-30 border-b border-orange-100">
+            <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+                <!-- Logo + Brand -->
+                <div class="flex items-center gap-3">
+                    <!-- TODO: replace src with your real logo -->
+                    <img src="./images/logo.jpg" alt="SNODY Bakery & Confections"
+                        class="w-12 h-12 rounded-full object-cover shadow-md" />
+                    <div>
+                        <h1 class="text-lg md:text-xl font-bold tracking-wide text-orange-800">
+                            SNODY
+                        </h1>
+                        <p class="text-xs md:text-sm text-orange-700" data-i18n="brand-subtitle">
+                            مخبوزات وحلويات منزلية
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Nav + Language Toggle -->
+                <div class="flex items-center gap-4">
+                    <nav class="hidden md:flex gap-4 text-sm font-medium">
+                        <a href="#hero" class="hover:text-orange-600 transition" data-i18n="nav-home">الرئيسية</a>
+                        <a href="#products" class="hover:text-orange-600 transition" data-i18n="nav-products">العروض</a>
+                        <a href="#gallery" class="hover:text-orange-600 transition" data-i18n="nav-gallery">الصور</a>
+                        <a href="#contact" class="hover:text-orange-600 transition" data-i18n="nav-contact">تواصل
+                            معنا</a>
+                    </nav>
+
+                    <!-- Language Toggle -->
+                    <div class="flex items-center gap-1 border border-orange-200 rounded-full px-1 py-1 bg-white">
+                        <button id="btn-ar"
+                            class="px-3 py-1 text-xs md:text-sm rounded-full bg-orange-500 text-white font-semibold shadow-sm">
+                            عربي
+                        </button>
+                        <button id="btn-en"
+                            class="px-3 py-1 text-xs md:text-sm rounded-full text-orange-700 hover:bg-orange-50 font-semibold">
+                            EN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <main class="flex-1">
+
+            <!-- Hero -->
+            <section id="hero" class="relative overflow-hidden">
+                <!-- Background image -->
+                <!-- TODO: replace URL with your cover image -->
+                <div class="absolute inset-0" style="
+            background-image: url('cover.jpg');
+            background-size: cover;
+            background-position: center;
+          "></div>
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
+
+                <div
+                    class="relative max-w-6xl mx-auto px-4 py-20 md:py-28 flex flex-col md:flex-row items-center gap-10">
+                    <!-- Text -->
+                    <div
+                        class="text-white text-center md:text-right space-y-6 md:w-1/2 animate__animated animate__fadeInUp">
+                        <h2 class="text-3xl md:text-5xl font-extrabold leading-tight" data-i18n="hero-title">
+                            حلويات ومخبوزات صُنعت بالحب والجودة المنزلية
+                        </h2>
+                        <p class="text-flow text-sm md:text-lg text-orange-100" data-i18n="hero-subtitle">
+                            متخصصون في كعك العيد، سابليه، وبتي فور. اطلب الآن لتذوق الفرق!
+                        </p>
+                        <div class="flex flex-col md:flex-row gap-3 md:justify-end justify-center">
+                            <a href="#products"
+                                class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-orange-500 hover:bg-orange-400 text-sm md:text-base font-semibold shadow-lg transition transform hover:-translate-y-1"
+                                data-i18n="hero-cta-primary">
+                                اطلب الآن
+                                <i class="fa-solid fa-cookie-bite ms-2"></i>
+                            </a>
+                            <a href="#contact"
+                                class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-orange-100 text-sm md:text-base font-semibold transition transform hover:-translate-y-1"
+                                data-i18n="hero-cta-secondary">
+                                تواصل معنا
+                            </a>
+                        </div>
+                        <div
+                            class="flex items-center justify-center md:justify-end gap-3 text-xs md:text-sm text-orange-100">
+                            <i class="fa-solid fa-clock"></i>
+                            <span data-i18n="hero-hours">مفتوح من 9 صباحًا حتى 10 مساءً</span>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Card -->
+                    <div class="md:w-1/2 flex justify-center">
+                        <div class="bg-white/90 rounded-3xl shadow-2xl p-6 md:p-8 max-w-sm w-full space-y-4 backdrop-blur animate__animated animate__fadeInUp animate__delay-1s"
+                            data-aos="zoom-in">
+                            <h3 class="text-xl md:text-2xl font-bold text-orange-800" data-i18n="hero-box-title">
+                                عروض العيد بـ 100 جنيه فقط 🎉
+                            </h3>
+                            <p class="text-sm text-flow text-slate-700" data-i18n="hero-box-text">
+                                اختار من بين 4 باكدجات مميزة من الكحك، البسكويت، السابليه، والبيتي فور – كلها بطعم بيتي
+                                لا يُقاوم.
+                            </p>
+                            <ul class="text-sm text-flow text-slate-700 space-y-1" style="text-align: start;">
+                                <li><i class="fa-solid fa-check text-green-500 ms-1"></i> <span
+                                        data-i18n="hero-box-li1">مكونات طازجة يوميًا</span></li>
+                                <li><i class="fa-solid fa-check text-green-500 ms-1"></i> <span
+                                        data-i18n="hero-box-li2">طعم بيتي أصيل يناسب العيلة</span></li>
+                                <li><i class="fa-solid fa-check text-green-500 ms-1"></i> <span
+                                        data-i18n="hero-box-li3">سعر ثابت 100 ج.م لكل باكدج</span></li>
+                            </ul>
+                            <div class="flex items-center justify-between pt-2 border-t border-orange-100">
+                                <div class="text-xs text-slate-500" data-i18n="hero-box-note">
+                                    اتصل بنا أو اطلب عبر الواتساب لحجز طلبك.
+                                </div>
+                                <a href="https://wa.me/201278994320"
+                                    class="inline-flex items-center gap-1 text-xs font-semibold text-green-600 hover:text-green-700">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    <span data-i18n="hero-box-whatsapp">واتساب</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About -->
+            <section id="about" class="py-16 md:py-20">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div data-aos="fade-up" class="space-y-5">
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-orange-800" data-i18n="about-title">
+                                عن SNODY Bakery & Confections
+                            </h2>
+                            <p class="text-flow text-slate-700 leading-relaxed" data-i18n="about-text-1">
+                                في SNODY بنقدّم لك مخبوزات وحلويات بطعم بيتي فاخر، محضّرة بعناية من أفضل المكونات، عشان
+                                تعيش تجربة مختلفة مع كل قضمة.
+                            </p>
+                            <p class="text-flow text-slate-700 leading-relaxed" data-i18n="about-text-2">
+                                نهتم بكل تفصيلة: من أول اختيار الدقيق والسمن، لحد التغليف والتقديم، عشان نضيف لمسة سعادة
+                                على سفرتك في الأعياد والمناسبات.
+                            </p>
+
+                            <div class="grid grid-cols-3 gap-3 text-center text-xs md:text-sm">
+                                <div class="bg-white rounded-2xl shadow-sm p-3 space-y-1" data-aos="fade-up">
+                                    <i class="fa-solid fa-leaf text-green-500 text-lg"></i>
+                                    <p class="font-semibold" data-i18n="about-badge-1-title">مكونات طازجة</p>
+                                    <p class="text-slate-500" data-i18n="about-badge-1-text">نختار أفضل الخامات يوميًا
+                                    </p>
+                                </div>
+                                <div class="bg-white rounded-2xl shadow-sm p-3 space-y-1" data-aos="fade-up"
+                                    data-aos-delay="100">
+                                    <i class="fa-solid fa-house-chimney text-orange-500 text-lg"></i>
+                                    <p class="font-semibold" data-i18n="about-badge-2-title">طعم منزلي</p>
+                                    <p class="text-slate-500" data-i18n="about-badge-2-text">إحساس البيت في كل لقمة</p>
+                                </div>
+                                <div class="bg-white rounded-2xl shadow-sm p-3 space-y-1" data-aos="fade-up"
+                                    data-aos-delay="200">
+                                    <i class="fa-solid fa-star text-yellow-400 text-lg"></i>
+                                    <p class="font-semibold" data-i18n="about-badge-3-title">جودة مضمونة</p>
+                                    <p class="text-slate-500" data-i18n="about-badge-3-text">رضا عملائنا هو الأولوية</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative" data-aos="zoom-in">
+                            <div
+                                class="absolute -top-6 -left-4 w-24 h-24 bg-orange-100 rounded-full blur-2xl opacity-70">
+                            </div>
+                            <div
+                                class="absolute -bottom-8 -right-4 w-32 h-32 bg-yellow-100 rounded-full blur-2xl opacity-70">
+                            </div>
+
+                            <!-- TODO: replace image with a nice bakery photo -->
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                                <img src="./images/cover.jpg" alt="SNODY Bakery"
+                                    class="w-full h-64 md:h-80 object-cover" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products / Offers -->
+            <section id="products" class="py-16 md:py-20 bg-gradient-to-b from-orange-50/80 to-orange-100/40">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center mb-10" data-aos="fade-up">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-orange-800 mb-2" data-i18n="products-title">
+                            عروض العيد النص كيلو بـ 100 ج.م
+                        </h2>
+                        <p class="text-flow text-slate-700 max-w-2xl mx-auto text-sm md:text-base"
+                            style="text-align: center;" data-i18n="products-subtitle">
+                            اختار الباكدج اللي يناسب ذوقك وعيلتك من تشكيلات الكحك، البسكويت، السابليه، والبيتي فور –
+                            كلهم بنفس السعر.
+                        </p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Combo 1 -->
+                        <article
+                            class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition transform hover:-translate-y-2 hover:scale-[1.02] overflow-hidden flex flex-col"
+                            data-aos="fade-up">
+                            <div class="h-32 bg-cover bg-center"
+                                style="background-image: url('https://images.pexels.com/photos/30478771/pexels-photo-30478771.jpeg?_gl=1*bveowi*_ga*MTAyMDgyNDk5MS4xNzY0MjI2MTY2*_ga_8JE65Q40S6*czE3NjQyMjkwNzIkbzIkZzEkdDE3NjQyMjkxMDQkajI4JGwwJGgw');">
+                            </div>
+                            <div class="p-4 flex-1 flex flex-col">
+                                <span
+                                    class="inline-flex items-center px-2 py-1 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-700 mb-2"
+                                    data-i18n="combo1-badge">
+                                    الأكثر طلبًا
+                                </span>
+                                <h3 class="font-bold text-sm md:text-base mb-1 text-flow" data-i18n="combo1-title">
+                                    كحك (سادة أو ملبن) + بسكويت + بيتيفور
+                                </h3>
+                                <p class="text-xs text-slate-600 mb-3 text-flow" data-i18n="combo1-text">
+                                    تشكيلة كلاسيك لعيد متكامل بطعم بيتي فاخر.
+                                </p>
+                                <div class="mt-auto flex items-center justify-between">
+                                    <div>
+                                        <p class="text-[11px] text-slate-500" data-i18n="price-label">السعر</p>
+                                        <p class="text-lg font-extrabold text-orange-700" data-i18n="price-value">100
+                                            ج.م</p>
+                                    </div>
+                                    <a href="https://wa.me/201278994320?text=أريد%20طلب%20باكدج%201"
+                                        class="inline-flex items-center justify-center px-3 py-2 rounded-full bg-orange-500 text-white text-xs font-semibold hover:bg-orange-400 transition"
+                                        data-i18n="order-now">
+                                        اطلب الآن
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Combo 2 -->
+                        <article
+                            class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition transform hover:-translate-y-2 hover:scale-[1.02] overflow-hidden flex flex-col"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <div class="h-32 bg-cover bg-center"
+                                style="background-image: url('https://images.pexels.com/photos/4109998/pexels-photo-4109998.jpeg?auto=compress&cs=tinysrgb&w=800');">
+                            </div>
+                            <div class="p-4 flex-1 flex flex-col">
+                                <span
+                                    class="inline-flex items-center px-2 py-1 rounded-full text-[11px] font-semibold bg-yellow-100 text-yellow-700 mb-2"
+                                    data-i18n="combo2-badge">
+                                    جديد
+                                </span>
+                                <h3 class="font-bold text-sm md:text-base mb-1 text-flow" data-i18n="combo2-title">
+                                    كحك (سادة أو ملبن) + بسكويت + سابلية
+                                </h3>
+                                <p class="text-xs text-slate-600 mb-3 text-flow" data-i18n="combo2-text">
+                                    توازن مثالي بين القرمشة والنعومة لعشاق السابليه.
+                                </p>
+                                <div class="mt-auto flex items-center justify-between">
+                                    <div>
+                                        <p class="text-[11px] text-slate-500" data-i18n="price-label">السعر</p>
+                                        <p class="text-lg font-extrabold text-orange-700" data-i18n="price-value">100
+                                            ج.م</p>
+                                    </div>
+                                    <a href="https://wa.me/201278994320?text=أريد%20طلب%20باكدج%202"
+                                        class="inline-flex items-center justify-center px-3 py-2 rounded-full bg-orange-500 text-white text-xs font-semibold hover:bg-orange-400 transition"
+                                        data-i18n="order-now">
+                                        اطلب الآن
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Combo 3 -->
+                        <article
+                            class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition transform hover:-translate-y-2 hover:scale-[1.02] overflow-hidden flex flex-col"
+                            data-aos="fade-up" data-aos-delay="200">
+                            <div class="h-32 bg-cover bg-center"
+                                style="background-image: url('https://images.pexels.com/photos/301972/pexels-photo-301972.jpeg?_gl=1*17njlc5*_ga*MTAyMDgyNDk5MS4xNzY0MjI2MTY2*_ga_8JE65Q40S6*czE3NjQyMjkwNzIkbzIkZzEkdDE3NjQyMjk0NzUkajUxJGwwJGgw');">
+                            </div>
+                            <div class="p-4 flex-1 flex flex-col">
+                                <span
+                                    class="inline-flex items-center px-2 py-1 rounded-full text-[11px] font-semibold bg-pink-100 text-pink-700 mb-2"
+                                    data-i18n="combo3-badge">
+                                    لعشاق الحلو
+                                </span>
+                                <h3 class="font-bold text-sm md:text-base mb-1 text-flow" data-i18n="combo3-title">
+                                    كحك (سادة أو ملبن) + بيتيفور + سابلية
+                                </h3>
+                                <p class="text-xs text-slate-600 mb-3 text-flow" data-i18n="combo3-text">
+                                    تركيبة غنية لعشاق القطع الصغيرة اللي تتمشي مع القهوة.
+                                </p>
+                                <div class="mt-auto flex items-center justify-between">
+                                    <div>
+                                        <p class="text-[11px] text-slate-500" data-i18n="price-label">السعر</p>
+                                        <p class="text-lg font-extrabold text-orange-700" data-i18n="price-value">100
+                                            ج.م</p>
+                                    </div>
+                                    <a href="https://wa.me/201278994320?text=أريد%20طلب%20باكدج%203"
+                                        class="inline-flex items-center justify-center px-3 py-2 rounded-full bg-orange-500 text-white text-xs font-semibold hover:bg-orange-400 transition"
+                                        data-i18n="order-now">
+                                        اطلب الآن
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Combo 4 -->
+                        <article
+                            class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition transform hover:-translate-y-2 hover:scale-[1.02] overflow-hidden flex flex-col"
+                            data-aos="fade-up" data-aos-delay="300">
+                            <div class="h-32 bg-cover bg-center"
+                                style="background-image: url('https://images.pexels.com/photos/1028703/pexels-photo-1028703.jpeg?auto=compress&cs=tinysrgb&w=800');">
+                            </div>
+                            <div class="p-4 flex-1 flex flex-col">
+                                <span
+                                    class="inline-flex items-center px-2 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 mb-2"
+                                    data-i18n="combo4-badge">
+                                    مناسب للضيافة
+                                </span>
+                                <h3 class="font-bold text-sm md:text-base mb-1 text-flow" data-i18n="combo4-title">
+                                    بسكويت + بيتيفور + سابلية
+                                </h3>
+                                <p class="text-xs text-slate-600 mb-3 text-flow" data-i18n="combo4-text">
+                                    خيار مثالي لتقديمات القهوة والضيوف طوال العيد.
+                                </p>
+                                <div class="mt-auto flex items-center justify-between">
+                                    <div>
+                                        <p class="text-[11px] text-slate-500" data-i18n="price-label">السعر</p>
+                                        <p class="text-lg font-extrabold text-orange-700" data-i18n="price-value">100
+                                            ج.م</p>
+                                    </div>
+                                    <a href="https://wa.me/201278994320?text=أريد%20طلب%20باكدج%204"
+                                        class="inline-flex items-center justify-center px-3 py-2 rounded-full bg-orange-500 text-white text-xs font-semibold hover:bg-orange-400 transition"
+                                        data-i18n="order-now">
+                                        اطلب الآن
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery -->
+            <section id="gallery" class="py-16 md:py-20">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center mb-10" data-aos="fade-up">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-orange-800 mb-2" data-i18n="gallery-title">
+                            من أجواء مخبوزاتنا
+                        </h2>
+                        <p class="text-flow text-slate-700 max-w-2xl mx-auto text-sm md:text-base"
+                            data-i18n="gallery-subtitle" style="text-align: center;">
+                            لقطات من تشكيلتنا المتنوعة من الكحك، السابليه، والبيتي فور – لأن العين برضه بتدوّق.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+
+                        <div class="relative rounded-2xl overflow-hidden shadow-md group" data-aos="zoom-in">
+                            <img src="https://images.pexels.com/photos/3892469/pexels-photo-3892469.jpeg?_gl=1*1oh85mt*_ga*MTAyMDgyNDk5MS4xNzY0MjI2MTY2*_ga_8JE65Q40S6*czE3NjQyMjYxNjYkbzEkZzEkdDE3NjQyMjYyMDMkajIzJGwwJGgw"
+                                alt="Bakery item"
+                                class="w-full h-32 md:h-40 object-cover group-hover:scale-110 transition duration-500" />
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden shadow-md group" data-aos="zoom-in"
+                            data-aos-delay="50">
+                            <img src="https://images.pexels.com/photos/5468032/pexels-photo-5468032.jpeg?_gl=1*gwlfai*_ga*MTAyMDgyNDk5MS4xNzY0MjI2MTY2*_ga_8JE65Q40S6*czE3NjQyMjYxNjYkbzEkZzEkdDE3NjQyMjYzMDYkajE2JGwwJGgw"
+                                alt="Bakery item"
+                                class="w-full h-32 md:h-40 object-cover group-hover:scale-110 transition duration-500" />
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden shadow-md group" data-aos="zoom-in"
+                            data-aos-delay="100">
+                            <img src="https://images.pexels.com/photos/1546890/pexels-photo-1546890.jpeg?_gl=1*4o3bpb*_ga*MTAyMDgyNDk5MS4xNzY0MjI2MTY2*_ga_8JE65Q40S6*czE3NjQyMjYxNjYkbzEkZzEkdDE3NjQyMjYzNTQkajQyJGwwJGgw"
+                                alt="Bakery item"
+                                class="w-full h-32 md:h-40 object-cover group-hover:scale-110 transition duration-500" />
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden shadow-md group" data-aos="zoom-in"
+                            data-aos-delay="150">
+                            <img src="https://images.pexels.com/photos/9510/food-pizza-kitchen-recipe.jpg?_gl=1*1epdme2*_ga*MTAyMDgyNDk5MS4xNzY0MjI2MTY2*_ga_8JE65Q40S6*czE3NjQyMjYxNjYkbzEkZzEkdDE3NjQyMjY0MTgkajM5JGwwJGgw"
+                                alt="Bakery item"
+                                class="w-full h-32 md:h-40 object-cover group-hover:scale-110 transition duration-500" />
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden shadow-md group" data-aos="zoom-in"
+                            data-aos-delay="200">
+                            <img src="https://images.pexels.com/photos/10009356/pexels-photo-10009356.jpeg?_gl=1*lh6d1s*_ga*MTAyMDgyNDk5MS4xNzY0MjI2MTY2*_ga_8JE65Q40S6*czE3NjQyMjYxNjYkbzEkZzEkdDE3NjQyMjY0NzAkajU5JGwwJGgw"
+                                alt="Bakery item"
+                                class="w-full h-32 md:h-40 object-cover group-hover:scale-110 transition duration-500" />
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden shadow-md group" data-aos="zoom-in"
+                            data-aos-delay="250">
+                            <img src="https://images.pexels.com/photos/3656118/pexels-photo-3656118.jpeg?_gl=1*jqcm5s*_ga*MTAyMDgyNDk5MS4xNzY0MjI2MTY2*_ga_8JE65Q40S6*czE3NjQyMjYxNjYkbzEkZzEkdDE3NjQyMjY1NjUkajU5JGwwJGgw"
+                                alt="Bakery item"
+                                class="w-full h-32 md:h-40 object-cover group-hover:scale-110 transition duration-500" />
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden shadow-md group" data-aos="zoom-in"
+                            data-aos-delay="300">
+                            <img src="https://images.pexels.com/photos/420308/pexels-photo-420308.jpeg?_gl=1*1lncsp0*_ga*MTAyMDgyNDk5MS4xNzY0MjI2MTY2*_ga_8JE65Q40S6*czE3NjQyMjYxNjYkbzEkZzEkdDE3NjQyMjY2MzUkajU5JGwwJGgw"
+                                alt="Bakery item"
+                                class="w-full h-32 md:h-40 object-cover group-hover:scale-110 transition duration-500" />
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden shadow-md group" data-aos="zoom-in"
+                            data-aos-delay="350">
+                            <img src="https://images.pexels.com/photos/12613401/pexels-photo-12613401.jpeg?_gl=1*ery8j3*_ga*MTAyMDgyNDk5MS4xNzY0MjI2MTY2*_ga_8JE65Q40S6*czE3NjQyMjYxNjYkbzEkZzEkdDE3NjQyMjY2ODMkajExJGwwJGgw"
+                                alt="Bakery item"
+                                class="w-full h-32 md:h-40 object-cover group-hover:scale-110 transition duration-500" />
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="py-16 md:py-20 bg-orange-50/70">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center mb-10" data-aos="fade-up">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-orange-800 mb-2"
+                            data-i18n="testimonials-title">
+                            آراء عملائنا
+                        </h2>
+                        <p class="text-flow text-slate-700 max-w-2xl mx-auto text-sm md:text-base"
+                            data-i18n="testimonials-subtitle" style="text-align: center;">
+                            رضاكم هو سر نجاحنا، وهدفنا إن كل عيد يكون أطيب مع SNODY.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-3xl shadow-md p-5 space-y-3" data-aos="fade-up">
+                            <p class="text-sm text-flow text-slate-700" data-i18n="test1-text">
+                                "الكحك خطير! طعم بيتي فعلاً وسكر مظبوط جدًا، أكيد هكرر الطلب كل عيد."
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-semibold" data-i18n="test1-name">منة عادل</p>
+                                    <p class="text-xs text-slate-500" data-i18n="test1-role">عميلة دائمة</p>
+                                </div>
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl shadow-md p-5 space-y-3" data-aos="fade-up"
+                            data-aos-delay="100">
+                            <p class="text-sm text-flow text-slate-700" data-i18n="test2-text">
+                                "البسكويت والسابليه طريين ومليانين نكهة، والأحجام ممتازة للضيافة."
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-semibold" data-i18n="test2-name">هشام سامي</p>
+                                    <p class="text-xs text-slate-500" data-i18n="test2-role">عميل جديد</p>
+                                </div>
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star-half-stroke"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl shadow-md p-5 space-y-3" data-aos="fade-up"
+                            data-aos-delay="200">
+                            <p class="text-sm text-flow text-slate-700" data-i18n="test3-text">
+                                "التغليف شيك جدًا، وقدرت أقدم البوكس هدية جاهزة من غير أي مجهود."
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-semibold" data-i18n="test3-name">ياسمين فؤاد</p>
+                                    <p class="text-xs text-slate-500" data-i18n="test3-role">هدية عيد</p>
+                                </div>
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="py-16 md:py-20">
+                <div class="max-w-4xl mx-auto px-4">
+                    <div class="text-center mb-10" data-aos="fade-up">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-orange-800 mb-2" data-i18n="faq-title">
+                            الأسئلة الشائعة
+                        </h2>
+                        <p class="text-flow text-slate-700 max-w-2xl mx-auto text-sm md:text-base"
+                            data-i18n="faq-subtitle" style="text-align: center;">
+                            عندك سؤال قبل ما تطلب؟ جمعنالك أهم الأسئلة هنا.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- FAQ item template -->
+                        <div class="bg-white rounded-2xl shadow-md overflow-hidden" data-aos="fade-up">
+                            <button
+                                class="w-full flex items-center justify-between px-4 py-3 text-sm md:text-base font-semibold text-flow text-orange-800 FAQ-toggle">
+                                <span data-i18n="faq1-q">إزاي أقدر أطلب؟</span>
+                                <i class="fa-solid fa-chevron-down text-xs ms-2 transition-transform"></i>
+                            </button>
+                            <div class="px-4 pb-4 text-xs md:text-sm text-flow text-slate-700 hidden">
+                                <p data-i18n="faq1-a">
+                                    الطلب بيكون عن طريق الاتصال بينا على الرقم أو واتساب، وتأكيد العنوان وميعاد الاستلام
+                                    أو التوصيل.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-md overflow-hidden" data-aos="fade-up"
+                            data-aos-delay="100">
+                            <button
+                                class="w-full flex items-center justify-between px-4 py-3 text-sm md:text-base font-semibold text-flow text-orange-800 FAQ-toggle">
+                                <span data-i18n="faq2-q">هل فيه توصيل للمنازل؟</span>
+                                <i class="fa-solid fa-chevron-down text-xs ms-2 transition-transform"></i>
+                            </button>
+                            <div class="px-4 pb-4 text-xs md:text-sm text-flow text-slate-700 hidden">
+                                <p data-i18n="faq2-a">
+                                    نعم، التوصيل متاح لمناطق محددة برسوم بسيطة، وبيتم تأكيدها أثناء الطلب.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-md overflow-hidden" data-aos="fade-up"
+                            data-aos-delay="200">
+                            <button
+                                class="w-full flex items-center justify-between px-4 py-3 text-sm md:text-base font-semibold text-flow text-orange-800 FAQ-toggle">
+                                <span data-i18n="faq3-q">متى أحتاج أطلب قبل العيد؟</span>
+                                <i class="fa-solid fa-chevron-down text-xs ms-2 transition-transform"></i>
+                            </button>
+                            <div class="px-4 pb-4 text-xs md:text-sm text-flow text-slate-700 hidden">
+                                <p data-i18n="faq3-a">
+                                    يفضّل الحجز قبل العيد بـ 3–5 أيام لضمان توافر الكمية والمواعيد المناسبة لك.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact / Footer -->
+            <section id="contact" class="bg-orange-900 text-orange-50 pt-12 pb-6">
+                <div class="max-w-6xl mx-auto px-4 space-y-8">
+                    <div class="grid md:grid-cols-3 gap-8">
+
+                        <div class="space-y-3" data-aos="fade-up">
+                            <h3 class="text-lg font-bold" data-i18n="contact-title">
+                                تواصل معنا
+                            </h3>
+                            <p class="text-flow text-sm text-orange-100" data-i18n="contact-text">
+                                جاهزين نستقبل طلباتك واستفساراتك طول اليوم من 9 صباحًا لـ 10 مساءً.
+                            </p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-phone text-orange-300"></i>
+                                    <a href="tel:+201278994320" class="hover:underline" style="direction: ltr;">
+                                        +20 127 899 4320
+                                    </a>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-green-400"></i>
+                                    <a href="https://wa.me/201278994320" class="hover:underline">
+                                        WhatsApp
+                                    </a>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-clock text-orange-300"></i>
+                                    <span data-i18n="contact-hours">يوميًا من 9 ص إلى 10 م</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3" data-aos="fade-up" data-aos-delay="100">
+                            <h3 class="text-lg font-bold" data-i18n="contact-links-title">روابط سريعة</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li><a href="#hero" class="hover:underline" data-i18n="nav-home">الرئيسية</a></li>
+                                <li><a href="#products" class="hover:underline" data-i18n="nav-products">العروض</a></li>
+                                <li><a href="#gallery" class="hover:underline" data-i18n="nav-gallery">الصور</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-3" data-aos="fade-up" data-aos-delay="200">
+                            <h3 class="text-lg font-bold" data-i18n="contact-social-title">تابعنا</h3>
+                            <p class="text-flow text-sm text-orange-100" data-i18n="contact-social-text">
+                                قريبًا على فيسبوك وإنستجرام – خلي عينك علينا 👀
+                            </p>
+                            <div class="flex items-center gap-3 text-2xl">
+                                <a href="https://www.facebook.com/profile.php?id=61584144036140"
+                                    class="hover:text-orange-300"><i class="fa-brands fa-facebook"></i></a>
+                                <a href="https://www.facebook.com/profile.php?id=61584144036140"
+                                    class="hover:text-orange-300"><i class="fa-brands fa-instagram"></i></a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="border-t border-orange-700 pt-4 text-center text-xs md:text-sm text-orange-200">
+                        <p>
+                            © <span id="year"></span> SNODY Bakery & Confections —
+                            <span data-i18n="footer-rights">جميع الحقوق محفوظة</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 80,
+        });
+
+        // Dynamic year
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // FAQ accordion
+        document.querySelectorAll(".FAQ-toggle").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector("i");
+                const isOpen = !content.classList.contains("hidden");
+                document.querySelectorAll(".FAQ-toggle + div").forEach((el) => el.classList.add("hidden"));
+                document.querySelectorAll(".FAQ-toggle i").forEach((i) =>
+                    i.classList.remove("rotate-180")
+                );
+                if (!isOpen) {
+                    content.classList.remove("hidden");
+                    icon.classList.add("rotate-180");
+                }
+            });
+        });
+
+        // Translations
+        const translations = {
+            ar: {
+                "brand-subtitle": "مخبوزات وحلويات منزلية",
+                "nav-home": "الرئيسية",
+                "nav-products": "العروض",
+                "nav-gallery": "الصور",
+                "nav-contact": "تواصل معنا",
+
+                "hero-title": "حلويات ومخبوزات صُنعت بالحب والجودة المنزلية",
+                "hero-subtitle": "متخصصون في كعك العيد، سابليه، وبتي فور. اطلب الآن لتذوق الفرق!",
+                "hero-cta-primary": "اطلب الآن",
+                "hero-cta-secondary": "تواصل معنا",
+                "hero-hours": "مفتوح من 9 صباحًا حتى 10 مساءً",
+
+                "hero-box-title": "عروض العيد بـ 100 جنيه فقط 🎉",
+                "hero-box-text":
+                    "اختار من بين 4 باكدجات مميزة من الكحك، البسكويت، السابليه، والبيتي فور – كلها بطعم بيتي لا يُقاوم.",
+                "hero-box-li1": "مكونات طازجة يوميًا",
+                "hero-box-li2": "طعم بيتي أصيل يناسب العيلة",
+                "hero-box-li3": "سعر ثابت 100 ج.م لكل باكدج",
+                "hero-box-note": "اتصل بنا أو اطلب عبر الواتساب لحجز طلبك.",
+                "hero-box-whatsapp": "واتساب",
+
+                "about-title": "عن SNODY Bakery & Confections",
+                "about-text-1":
+                    "في SNODY بنقدّم لك مخبوزات وحلويات بطعم بيتي فاخر، محضّرة بعناية من أفضل المكونات، عشان تعيش تجربة مختلفة مع كل قضمة.",
+                "about-text-2":
+                    "نهتم بكل تفصيلة: من أول اختيار الدقيق والسمن، لحد التغليف والتقديم، عشان نضيف لمسة سعادة على سفرتك في الأعياد والمناسبات.",
+                "about-badge-1-title": "مكونات طازجة",
+                "about-badge-1-text": "نختار أفضل الخامات يوميًا",
+                "about-badge-2-title": "طعم منزلي",
+                "about-badge-2-text": "إحساس البيت في كل لقمة",
+                "about-badge-3-title": "جودة مضمونة",
+                "about-badge-3-text": "رضا عملائنا هو الأولوية",
+
+                "products-title": "عروض العيد النص كيلو بـ 100 ج.م",
+                "products-subtitle":
+                    "اختار الباكدج اللي يناسب ذوقك وعيلتك من تشكيلات الكحك، البسكويت، السابليه، والبيتي فور – كلهم بنفس السعر.",
+                "combo1-badge": "الأكثر طلبًا",
+                "combo1-title": "كحك (سادة أو ملبن) + بسكويت + بيتيفور",
+                "combo1-text": "تشكيلة كلاسيك لعيد متكامل بطعم بيتي فاخر.",
+                "combo2-badge": "جديد",
+                "combo2-title": "كحك (سادة أو ملبن) + بسكويت + سابلية",
+                "combo2-text": "توازن مثالي بين القرمشة والنعومة لعشاق السابليه.",
+                "combo3-badge": "لعشاق الحلو",
+                "combo3-title": "كحك (سادة أو ملبن) + بيتيفور + سابلية",
+                "combo3-text": "تركيبة غنية لعشاق القطع الصغيرة اللي تتمشي مع القهوة.",
+                "combo4-badge": "مناسب للضيافة",
+                "combo4-title": "بسكويت + بيتيفور + سابلية",
+                "combo4-text": "خيار مثالي لتقديمات القهوة والضيوف طوال العيد.",
+                "price-label": "السعر",
+                "price-value": "100 ج.م",
+                "order-now": "اطلب الآن",
+
+                "gallery-title": "من أجواء مخبوزاتنا",
+                "gallery-subtitle":
+                    "لقطات من تشكيلتنا المتنوعة من الكحك، السابليه، والبيتي فور – لأن العين برضه بتدوّق.",
+
+                "testimonials-title": "آراء عملائنا",
+                "testimonials-subtitle":
+                    "رضاكم هو سر نجاحنا، وهدفنا إن كل عيد يكون أطيب مع SNODY.",
+                "test1-text":
+                    '"الكحك خطير! طعم بيتي فعلاً وسكر مظبوط جدًا، أكيد هكرر الطلب كل عيد."',
+                "test1-name": "منة عادل",
+                "test1-role": "عميلة دائمة",
+                "test2-text":
+                    '"البسكويت والسابليه طريين ومليانين نكهة، والأحجام ممتازة للضيافة."',
+                "test2-name": "هشام سامي",
+                "test2-role": "عميل جديد",
+                "test3-text":
+                    '"التغليف شيك جدًا، وقدرت أقدم البوكس هدية جاهزة من غير أي مجهود."',
+                "test3-name": "ياسمين فؤاد",
+                "test3-role": "هدية عيد",
+
+                "faq-title": "الأسئلة الشائعة",
+                "faq-subtitle": "عندك سؤال قبل ما تطلب؟ جمعنالك أهم الأسئلة هنا.",
+                "faq1-q": "إزاي أقدر أطلب؟",
+                "faq1-a":
+                    "الطلب بيكون عن طريق الاتصال بينا على الرقم أو واتساب، وتأكيد العنوان وميعاد الاستلام أو التوصيل.",
+                "faq2-q": "هل فيه توصيل للمنازل؟",
+                "faq2-a":
+                    "نعم، التوصيل متاح لمناطق محددة برسوم بسيطة، وبيتم تأكيدها أثناء الطلب.",
+                "faq3-q": "متى أحتاج أطلب قبل العيد؟",
+                "faq3-a":
+                    "يفضّل الحجز قبل العيد بـ 3–5 أيام لضمان توافر الكمية والمواعيد المناسبة لك.",
+
+                "contact-title": "تواصل معنا",
+                "contact-text":
+                    "جاهزين نستقبل طلباتك واستفساراتك طول اليوم من 9 صباحًا لـ 10 مساءً.",
+                "contact-hours": "يوميًا من 9 ص إلى 10 م",
+                "contact-links-title": "روابط سريعة",
+                "contact-social-title": "تابعنا",
+                "contact-social-text":
+                    "قريبًا على فيسبوك وإنستجرام – خلي عينك علينا 👀",
+                "footer-rights": "جميع الحقوق محفوظة",
+            },
+
+            en: {
+                "brand-subtitle": "Homemade Bakery & Sweets",
+                "nav-home": "Home",
+                "nav-products": "Offers",
+                "nav-gallery": "Gallery",
+                "nav-contact": "Contact",
+
+                "hero-title": "Bakery & confections made with love and homemade quality",
+                "hero-subtitle":
+                    "We specialize in Eid kahk, sable, and petit four. Order now and taste the difference!",
+                "hero-cta-primary": "Order Now",
+                "hero-cta-secondary": "Contact Us",
+                "hero-hours": "Open from 9am to 10pm",
+
+                "hero-box-title": "Special Eid Boxes for 100 EGP 🎉",
+                "hero-box-text":
+                    "Choose from 4 curated boxes of kahk, biscuits, sable, and petit four – all with a cozy homemade taste.",
+                "hero-box-li1": "Fresh ingredients every day",
+                "hero-box-li2": "Authentic homemade flavor for your family",
+                "hero-box-li3": "Flat price: 100 EGP per box",
+                "hero-box-note": "Call us or message us on WhatsApp to place your order.",
+                "hero-box-whatsapp": "WhatsApp",
+
+                "about-title": "About SNODY Bakery & Confections",
+                "about-text-1":
+                    "At SNODY, we bring you premium homemade-style baked goods, prepared carefully using the best ingredients so you enjoy a unique experience with every bite.",
+                "about-text-2":
+                    "We care about every detail from choosing the flour and butter to packaging and presentation, adding a touch of joy to your table in Eid and all occasions.",
+                "about-badge-1-title": "Fresh ingredients",
+                "about-badge-1-text": "We select the best quality daily",
+                "about-badge-2-title": "Homemade taste",
+                "about-badge-2-text": "The feeling of home in every bite",
+                "about-badge-3-title": "Trusted quality",
+                "about-badge-3-text": "Customer satisfaction is our priority",
+
+                "products-title": "Eid Offers – 100 EGP",
+                "products-subtitle":
+                    "Pick the box that fits your family from our selection of kahk, biscuits, sable, and petit four – all at one price.",
+                "combo1-badge": "Best Seller",
+                "combo1-title": "Kahk (Plain or Malban) + Biscuits + Petit Four",
+                "combo1-text": "A classic combo for a complete Eid experience.",
+                "combo2-badge": "New",
+                "combo2-title": "Kahk (Plain or Malban) + Biscuits + Sablé",
+                "combo2-text": "Perfect balance of crunch and softness for sable lovers.",
+                "combo3-badge": "Sweet Lovers",
+                "combo3-title": "Kahk (Plain or Malban) + Petit Four + Sablé",
+                "combo3-text": "Rich assortment of bite-sized treats that go perfectly with coffee.",
+                "combo4-badge": "For Guests",
+                "combo4-title": "Biscuits + Petit Four + Sablé",
+                "combo4-text": "Ideal choice for serving guests all through Eid.",
+                "price-label": "Price",
+                "price-value": "100 EGP",
+                "order-now": "Order Now",
+
+                "gallery-title": "A glimpse of our bakes",
+                "gallery-subtitle":
+                    "Some shots from our variety of kahk, sable, and petit four – because your eyes taste first.",
+
+                "testimonials-title": "Customer Reviews",
+                "testimonials-subtitle":
+                    "Your satisfaction is our success, and our goal is to make every Eid tastier with SNODY.",
+                "test1-text":
+                    '"The kahk is amazing! Truly homemade taste and perfect sweetness. I’ll definitely reorder every Eid."',
+                "test1-name": "Mena Adel",
+                "test1-role": "Regular customer",
+                "test2-text":
+                    '"The biscuits and sable are soft and full of flavor. Sizes are perfect for hosting guests."',
+                "test2-name": "Hesham Sami",
+                "test2-role": "New customer",
+                "test3-text":
+                    '"Packaging is very elegant, I was able to give the box as a ready-made gift with zero effort."',
+                "test3-name": "Yasmin Fouad",
+                "test3-role": "Eid gift buyer",
+
+                "faq-title": "Frequently Asked Questions",
+                "faq-subtitle": "Got a question before ordering? Here are the most common ones.",
+                "faq1-q": "How can I place an order?",
+                "faq1-a":
+                    "You can place your order by calling us or sending a WhatsApp message, then we confirm your address and delivery / pickup time.",
+                "faq2-q": "Do you offer home delivery?",
+                "faq2-a":
+                    "Yes, delivery is available to selected areas for a small fee, confirmed during your order.",
+                "faq3-q": "When should I order before Eid?",
+                "faq3-a":
+                    "We recommend booking 3–5 days before Eid to guarantee availability and your preferred time.",
+
+                "contact-title": "Contact Us",
+                "contact-text":
+                    "We’re ready to receive your orders and questions daily from 9am to 10pm.",
+                "contact-hours": "Daily from 9am to 10pm",
+                "contact-links-title": "Quick Links",
+                "contact-social-title": "Follow us",
+                "contact-social-text":
+                    "Coming soon on Facebook & Instagram – stay tuned 👀",
+                "footer-rights": "All rights reserved",
+            },
+        };
+
+        let currentLang = "ar";
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const dict = translations[lang];
+            if (!dict) return;
+
+            document.documentElement.lang = lang === "ar" ? "ar" : "en";
+            document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Toggle active state on language buttons
+            const btnAr = document.getElementById("btn-ar");
+            const btnEn = document.getElementById("btn-en");
+
+            if (lang === "ar") {
+                btnAr.classList.add("bg-orange-500", "text-white", "shadow-sm");
+                btnEn.classList.remove("bg-orange-500", "text-white", "shadow-sm");
+                btnEn.classList.add("text-orange-700");
+            } else {
+                btnEn.classList.add("bg-orange-500", "text-white", "shadow-sm");
+                btnAr.classList.remove("bg-orange-500", "text-white", "shadow-sm");
+                btnAr.classList.add("text-orange-700");
+            }
+        }
+
+        document.getElementById("btn-ar").addEventListener("click", () => setLanguage("ar"));
+        document.getElementById("btn-en").addEventListener("click", () => setLanguage("en"));
+
+        // Initialize default language (Arabic)
+        setLanguage("ar");
+    </script>
+</body>
+
+</html>
